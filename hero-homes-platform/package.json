@@ -1,0 +1,18 @@
+{
+  "name": "hero-homes-property-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive property marketing site and small admin portal.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:migrate": "node src/scripts/migrate.js",
+    "build:frontend": "node src/scripts/build-frontend.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

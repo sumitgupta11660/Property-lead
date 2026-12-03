@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Team portal · Hero Homes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body class="admin-body">
+    <header class="admin-top">
+      <a class="brand brand-footer" href="/"
+        ><span class="brand-mark">H</span
+        ><span><b>HERO HOMES</b><small>PROPERTY STUDIO</small></span></a
+      ><span class="admin-top-label">CONTENT & ENQUIRIES</span
+      ><a href="/" class="admin-back">View website ↗</a>
+    </header>
+    <main class="admin-shell">
+      <section id="login-panel" class="login-card">
+        <div class="login-emblem">H</div>
+        <p class="eyebrow">YOUR PROPERTY STUDIO</p>
+        <h1>Welcome back.</h1>
+        <p>Sign in to update the project experience and manage enquiries.</p>
+        <form id="login-form">
+          <label
+            >Email address<input
+              type="email"
+              name="email"
+              autocomplete="username"
+              required
+              placeholder="you@company.com" /></label
+          ><label
+            >Password<input
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required /></label
+          ><button class="button button-dark" type="submit">
+            Sign in <span>↗</span>
+          </button>
+          <p class="admin-message" role="status"></p>
+        </form>
+        <small class="login-help"
+          >First time here? Ask the site owner to set up your secure admin
+          account.</small
+        >
+      </section>
+      <section id="dashboard" hidden>
+        <div class="dash-heading">
+          <div>
+            <p class="eyebrow">PROPERTY STUDIO</p>
+            <h1>Good to see you, <em id="user-name">there.</em></h1>
+            <p>
+              Keep your project information current and make every enquiry
+              count.
+            </p>
+          </div>
+          <button class="button button-ghost logout-button" id="logout">
+            Sign out
+          </button>
+        </div>
+        <div class="dash-layout">
+          <aside class="dash-nav" aria-label="Admin sections">
+            <button class="active" data-tab="overview">
+              ◈ <span>Overview</span></button
+            ><button data-tab="content">✎ <span>Website content</span></button
+            ><button data-tab="gallery">▧ <span>Images & gallery</span></button
+            ><button data-tab="enquiries" data-admin-only>
+              ↗ <span>Enquiries</span><b id="lead-count">0</b></button
+            ><button data-tab="team" data-admin-only>
+              ♙ <span>Team access</span>
+            </button>
+          </aside>
+          <div class="dash-main">
+            <section class="dash-tab active" id="tab-overview">
+              <div class="welcome-panel">
+                <div>
+                  <p class="eyebrow">YOUR SPACE, YOUR STORY</p>
+                  <h2>Make the next visit<br /><em>feel like theirs.</em></h2>
+                  <p>
+                    Refresh the story, add the latest views, and respond to new
+                    enquiries from one place.
+                  </p>
+                  <button class="button button-light" data-jump="content">
+                    Edit website content <span>↗</span>
+                  </button>
+                </div>
+                <div class="welcome-orbit"><span>HH</span><b>✳</b><i></i></div>
+              </div>
+              <div class="overview-cards">
+                <button class="overview-card" data-jump="content">
+                  <span>01 · CONTENT</span><b>Tell your story</b
+                  ><small
+                    >Update the copy, project details, and amenities.</small
+                  ><i>↗</i></button
+                ><button class="overview-card" data-jump="gallery">
+                  <span>02 · VISUALS</span><b>Set the scene</b
+                  ><small>Upload new renders and curate the gallery.</small
+                  ><i>↗</i></button
+                ><button
+                  class="overview-card"
+                  data-jump="enquiries"
+                  data-admin-only
+                >
+                  <span>03 · LEADS</span><b>Stay in touch</b
+                  ><small>Review, update, and export enquiries.</small><i>↗</i>
+                </button>
+              </div>
+            </section>
+            <section class="dash-tab" id="tab-content">
+              <div class="tab-title">
+                <div>
+                  <p class="eyebrow">MAKE IT YOURS</p>
+                  <h2>Website content</h2>
+                  <p>Changes are saved to the live project page.</p>
+                </div>
+                <button class="button button-dark" id="save-content">
+                  Save changes <span>↗</span>
+                </button>
+              </div>
+              <form id="content-form" class="editor-card">
+                <div class="editor-section">
+                  <span class="editor-number">01</span>
+                  <div>
+                    <h3>The first impression</h3>
+                    <p>Keep the headline and intro clear and current.</p>
+                  </div>
+                  <div class="editor-fields">
+                    <label
+                      >Announcement strip<input
+                        name="announcement"
+                        maxlength="180" /></label
+                    ><label
+                      >Project title<input
+                        name="title"
+                        maxlength="100" /></label
+                    ><label
+                      >Hero tagline<input
+                        name="tagline"
+                        maxlength="240" /></label
+                    ><label
+                      >Project introduction<textarea
+                        name="description"
+                        rows="4"
+                        maxlength="1200"
+                      ></textarea></label
+                    ><label
+                      >Location label<input
+                        name="location"
+                        maxlength="180" /></label
+                    ><label
+                      >WhatsApp number
+                      <small>Include country code, digits only.</small
+                      ><input
+                        name="whatsapp"
+                        inputmode="numeric"
+                        maxlength="15" /></label
+                    ><label
+                      >Key features <small>One item per line.</small
+                      ><textarea name="features" rows="3"></textarea>
+                    </label>
+                  </div>
+                </div>
+                <div class="editor-section">
+                  <span class="editor-number">02</span>
+                  <div>
+                    <h3>Plot collections</h3>
+                    <p>
+                      Make availability and descriptions easy to understand.
+                    </p>
+                  </div>
+                  <div class="editor-fields" id="plot-editor"></div>
+                </div>
+                <div class="editor-section">
+                  <span class="editor-number">03</span>
+                  <div>
+                    <h3>Amenities</h3>
+                    <p>One amenity per line. Keep descriptions short.</p>
+                  </div>
+                  <div class="editor-fields">
+                    <label
+                      >Amenities<textarea name="amenities" rows="6"></textarea>
+                    </label>
+                  </div>
+                </div>
+                <div class="editor-section">
+                  <span class="editor-number">04</span>
+                  <div>
+                    <h3>Helpful answers</h3>
+                    <p>Update the questions visitors ask most.</p>
+                  </div>
+                  <div class="editor-fields" id="faq-editor"></div>
+                </div>
+                <div class="editor-actions">
+                  <p class="admin-message" role="status"></p>
+                  <button class="button button-dark" type="submit">
+                    Save and publish <span>↗</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+            <section class="dash-tab" id="tab-gallery">
+              <div class="tab-title">
+                <div>
+                  <p class="eyebrow">A FRESH PERSPECTIVE</p>
+                  <h2>Images & gallery</h2>
+                  <p>
+                    Upload approved project images. Files are limited to 5 MB.
+                  </p>
+                </div>
+                <div class="gallery-admin-actions">
+                  <label class="button button-outline upload-button"
+                    >＋ Add images<input
+                      id="image-upload"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/avif"
+                      multiple
+                      hidden /></label
+                  ><button class="button button-dark" id="save-gallery">
+                    Save gallery <span>↗</span>
+                  </button>
+                </div>
+              </div>
+              <div class="upload-hint">
+                Tip: use landscape images with clear, descriptive alt text.
+                Images are added to the public project gallery.
+              </div>
+              <div id="admin-gallery" class="admin-gallery"></div>
+              <p class="admin-message" id="gallery-message" role="status"></p>
+            </section>
+            <section class="dash-tab" id="tab-enquiries">
+              <div class="tab-title">
+                <div>
+                  <p class="eyebrow">PEOPLE WHO REACHED OUT</p>
+                  <h2>
+                    Enquiries
+                    <span class="tab-count" id="enquiry-total">0</span>
+                  </h2>
+                  <p>Review requests and keep follow-up status up to date.</p>
+                </div>
+                <button class="button button-outline" id="export-leads">
+                  Export CSV ↓
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Contact</th>
+                      <th>Interest</th>
+                      <th>Received</th>
+                      <th>Follow-up</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lead-table"></tbody>
+                </table>
+              </div>
+              <div class="empty-state" id="lead-empty" hidden>
+                <span>✳</span>
+                <h3>Your next conversation starts here.</h3>
+                <p>New website enquiries will appear on this page.</p>
+              </div>
+            </section>
+            <section class="dash-tab" id="tab-team">
+              <div class="tab-title">
+                <div>
+                  <p class="eyebrow">GROW YOUR TEAM</p>
+                  <h2>Team access</h2>
+                  <p>Give teammates the right level of access.</p>
+                </div>
+              </div>
+              <div class="team-grid">
+                <form class="editor-card team-form" id="user-form">
+                  <h3>Invite a teammate</h3>
+                  <p>
+                    Admin can manage users and enquiries. Editor can update site
+                    content and images.
+                  </p>
+                  <label
+                    >Full name<input
+                      name="name"
+                      required
+                      maxlength="100" /></label
+                  ><label
+                    >Email address<input
+                      type="email"
+                      name="email"
+                      required /></label
+                  ><label
+                    >Temporary password <small>At least 12 characters</small
+                    ><input
+                      type="password"
+                      name="password"
+                      required
+                      minlength="12" /></label
+                  ><label
+                    >Role<select name="role">
+                      <option value="editor">
+                        Editor · content and images
+                      </option>
+                      <option value="admin">Admin · full access</option>
+                    </select></label
+                  ><button class="button button-dark" type="submit">
+                    Add teammate <span>↗</span>
+                  </button>
+                  <p class="admin-message" role="status"></p>
+                </form>
+                <div class="editor-card">
+                  <h3>People with access</h3>
+                  <div id="team-list" class="team-list"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="/admin.js" defer></script>
+  </body>
+</html>
